@@ -46,6 +46,44 @@ app.get("/tutors", async (req, res) => {
   }
 });
 
+// GET single tutor by ID
+// GET tutor by ID (works with string ID)
+app.get("/tutor/:id", async (req, res) => {
+  const { id } = req.params;
+  try {
+    const tutor = await tutorCollection.findOne({ _id: id });
+
+    if (!tutor) {
+      return res.status(404).json({ message: "Tutor not found" });
+    }
+
+    res.status(200).json(tutor);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
+// GET single tutor by ID using /tutors/details/:id
+app.get("/tutors/details/:id", async (req, res) => {
+  const { id } = req.params;
+  try {
+    // Assuming _id in DB is stored as a string
+    const tutor = await tutorCollection.findOne({ _id: id });
+
+    if (!tutor) {
+      return res.status(404).json({ message: "Tutor not found" });
+    }
+
+    res.status(200).json(tutor);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
 
 
 
@@ -151,7 +189,7 @@ app.get('/tutorials', async (req, res) => {
    
 
 
-    // await client.db("admin").command({ ping: 1 });
+    await client.db("admin").command({ ping: 1 });
     // console.log("MongoDB Connected Successfully!");
 
   } finally {}
